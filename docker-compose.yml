@@ -3,6 +3,7 @@ services:
   backend-dev:
     container_name: backend-dev
     build:
+      context: .
       dockerfile: docker/DockerfileBackendDev
     env_file: ./dev/.env.micropowermanager-backend
     depends_on:
@@ -30,6 +31,7 @@ services:
   frontend-dev:
     container_name: frontend-dev
     build:
+      context: .
       dockerfile: docker/DockerfileFrontendDev
     env_file: ./dev/.env.micropowermanager-frontend
     ports:
@@ -40,7 +42,9 @@ services:
 
   scheduler-dev:
     container_name: scheduler-dev
+    image: enaccess/micropowermanager-scheduler:latest
     build:
+      context: .
       dockerfile: docker/DockerfileSchedulerDev
     # micropowermanager-scheduler is a backend service and uses the same configuration as micropowermanager-backend
     env_file: ./dev/.env.micropowermanager-backend
@@ -60,6 +64,7 @@ services:
   queue-worker-dev:
     container_name: queue-worker-dev
     build:
+      context: .
       dockerfile: docker/DockerfileQueueWorkerDev
     # micropowermanager-queue-worker is a backend service and uses the same configuration as micropowermanager-backend
     env_file: ./dev/.env.micropowermanager-backend
